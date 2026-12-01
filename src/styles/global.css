@@ -9,6 +9,7 @@
   --color-muted: #4e5d70;
   --color-rule: #d9e0e7;
   --color-accent: #214a78;
+  --color-highlight: #fce49b;
 }
 
 @layer base {
@@ -31,6 +32,14 @@
   --tw-prose-code: var(--color-ink);
   line-height: 1.9;
   overflow-wrap: anywhere;
+}
+
+.article-prose :where(p, li, td) strong {
+  background-image: linear-gradient(transparent 48%, var(--color-highlight) 48%);
+  font-weight: 700;
+  padding-inline: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .article-prose :where(pre) {

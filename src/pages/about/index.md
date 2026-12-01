@@ -12,9 +12,11 @@ Webサービスの開発や新規サービスの試作、IT・AIを使った業�
 
 ## 発信・関連リンク
 
-- 支援内容やプロダクト、開発事例を見るなら、[TechGuide公式サイト](https://techguide.jp/)
-- IT・AIを使った業務改善やイベント運営の動画は、[YouTube「ゆーちゃんと考える運営の仕組み」](https://www.youtube.com/@techguide_jp)
-- エンジニアの受託案件獲得や働き方については、[YouTube「モテンジ！」](https://www.youtube.com/@mote-engi)
+- [YouTube「モテンジ！」](https://www.youtube.com/@mote-engi)\
+  受託案件の提案や見積もりで、何が依頼の決め手になるか知りたいエンジニアへ。
+- [TechGuideコーポレートサイト](https://techguide.jp/)
+- [YouTube「ゆーちゃんと考える運営の仕組み」](https://www.youtube.com/@techguide_jp)\
+  申込や案内でIT・AIに任せられる作業を知りたい、経営者や運営担当者へ。
 
 ## 経歴
 

@@ -1,0 +1,15 @@
+---
+import PostPage from '../../components/PostPage.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).flatMap((post) => post.data.legacyPath ? [{
+    params: { path: post.data.legacyPath.slice('/daily/'.length, -'.html'.length) },
+    props: { post },
+  }] : []);
+}
+
+const { post } = Astro.props;
+---
+
+<PostPage post={post} />

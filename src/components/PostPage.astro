@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { formatPublishedDate, getPostPath, type Post } from '../lib/posts';
+import Disqus from './Disqus.astro';
+import Prose from './Prose.astro';
+import TagList from './TagList.astro';
+
+const { post } = Astro.props as { post: Post };
+const { Content, headings } = await render(post);
+const { title, description, publishedAt, tags, technical, legacyPath, comments } = post.data;
+const path = getPostPath(post);
+const sections = headings.filter(({ depth }) => depth <= 3);
+---
+
+<SiteLayout title={title} description={description} canonicalPath={path} publishedAt={publishedAt}>
+  <article class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16" itemscope itemtype="https://schema.org/BlogPosting">
+    <header class="mb-9">
+      <a href={technical ? '/blog/' : '/archive/'} class="text-sm font-medium text-accent underline underline-offset-4">
+        {technical ? '技術記事' : '過去の記事'}
+      </a>
+      <h1 itemprop="headline" class="mt-4 text-3xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+        {title}
+      </h1>
+      <time itemprop="datePublished" datetime={publishedAt.toISOString()} class="mt-4 block text-sm text-muted tabular-nums">
+        {formatPublishedDate(publishedAt)}
+      </time>
+      {technical && tags.length > 0 && <div class="mt-4"><TagList tags={tags} /></div>}
+    </header>
+
+    {sections.length > 2 && (
+      <details class="mb-8 rounded-lg border border-rule bg-panel px-5 py-4 text-sm">
+        <summary class="cursor-pointer font-semibold">目次</summary>
+        <ul class="mt-2 space-y-2">
+          {sections.map(({ depth, slug, text }) => (
+            <li class:list={[(depth === 3) && 'pl-4']}>
+              <a href={`#${encodeURIComponent(slug)}`} class="text-accent underline underline-offset-3">{text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    <div itemprop="articleBody">
+      <Prose><Content /></Prose>
+    </div>
+
+    {legacyPath && (
+      <aside class="mt-12 space-y-4 border-t border-rule pt-6 text-sm leading-relaxed text-muted">
+        <p>インスタもフォローお願いします🙏 <a class="text-accent underline" href="https://instagram.com/tashua314" rel="nofollow">https://instagram.com/tashua314</a></p>
+        <p>画像や動画やJSが多くてCDNの通信費が5万円以上かかって高いなと感じる方は、お安くできるかもしれません😁 <a class="text-accent underline" href="mailto:m1205123ing@gmail.com">こちら</a>にお気軽にご連絡ください。</p>
+        <p>youtubeはじめました🎬 <a class="text-accent underline" href="https://www.youtube.com/channel/UCnGuSxNa-D1kpymkcZIffWw">チャンネルページはこちら</a></p>
+      </aside>
+    )}
+
+    {comments && <Disqus identifier={path} />}
+  </article>
+</SiteLayout>

@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --color-paper: #fdfdfc;
+  --color-panel: #f0f4f8;
+  --color-ink: #172337;
+  --color-muted: #4e5d70;
+  --color-rule: #d9e0e7;
+  --color-accent: #214a78;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.article-prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.article-prose :where(pre) {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.article-prose :where(iframe) {
+  max-width: 100%;
+}

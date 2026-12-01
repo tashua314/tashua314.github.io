@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  publishedAt?: Date;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, canonicalPath, publishedAt, noindex } = Astro.props;
+const pageTitle = `${title} | ${site.name}`;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
+
+const navigation = [
+  { href: '/blog/', label: '技術記事' },
+  { href: '/archive/', label: '過去の記事' },
+  { href: '/about/', label: 'About' },
+];
+
+const footerLinks = [
+  { href: 'https://github.com/tashua314', label: 'GitHub' },
+  { href: 'https://twitter.com/tashua314', label: 'X' },
+  { href: 'https://tashua314.github.io/gist-portfolio/', label: 'ポートフォリオ' },
+  { href: 'https://speakerdeck.com/tashua314', label: '発表資料' },
+  { href: 'https://www.youtube.com/channel/UCnGuSxNa-D1kpymkcZIffWw', label: 'YouTube' },
+  { href: '/feed.xml', label: 'RSS' },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={publishedAt ? 'article' : 'website'} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}></script>
+        <script is:inline define:vars={{ measurementId: site.googleAnalyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', measurementId);
+        </script>
+      </>
+    )}
+  </head>
+  <body class="flex min-h-screen flex-col font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-paper focus:p-3">
+      本文へ移動
+    </a>
+    <header class="border-b border-rule">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
+        <a href="/" class="inline-flex min-h-11 items-center text-xl font-bold tracking-tight">The Start</a>
+        <nav aria-label="メインメニュー">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-6">
+            {navigation.map(({ href, label }) => (
+              <li>
+                <a
+                  class:list={[
+                    'inline-flex min-h-11 items-center decoration-2 underline-offset-4 hover:text-accent hover:underline',
+                    canonical.pathname.startsWith(href) ? 'font-semibold text-accent' : 'text-muted',
+                  ]}
+                  aria-current={canonical.pathname === href ? 'page' : undefined}
+                  href={href}
+                >{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="grow" tabindex="-1"><slot /></main>
+    <footer class="border-t border-rule">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
+        <span class="font-semibold">The Start</span>
+        <nav aria-label="関連リンク">
+          <ul class="flex flex-wrap gap-x-5 text-muted">
+            {footerLinks.map(({ href, label }) => (
+              <li><a href={href} class="inline-flex min-h-11 items-center hover:text-accent hover:underline">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

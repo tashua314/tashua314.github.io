@@ -1,0 +1,25 @@
+---
+import PostList from '../components/PostList.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPosts } from '../lib/posts';
+
+const recent = (await getPosts()).filter(({ data }) => data.technical).slice(0, 5);
+---
+
+<SiteLayout title="エンジニアブログ">
+  <section class="border-b border-rule bg-panel">
+    <div class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">エンジニアブログ</h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        開発で試したこと、つまずいたこと、分かったことを記録しています。
+      </p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-4xl px-5 py-11 sm:px-8 sm:py-14" aria-labelledby="recent">
+    <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 class="text-2xl font-bold tracking-tight" id="recent">最近の技術記事</h2>
+      <a class="text-sm font-medium text-accent underline underline-offset-4" href="/blog/">技術記事をすべて見る</a>
+    </div>
+    <PostList posts={recent} headingLevel={3} />
+  </section>
+</SiteLayout>

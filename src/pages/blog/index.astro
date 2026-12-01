@@ -1,0 +1,17 @@
+---
+import PostList from '../../components/PostList.astro';
+import TagList from '../../components/TagList.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPosts, getTags } from '../../lib/posts';
+
+const posts = (await getPosts()).filter(({ data }) => data.technical);
+const tags = getTags(posts);
+---
+
+<SiteLayout title="技術記事">
+  <section class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+    <h1 class="text-4xl font-bold tracking-tight">技術記事</h1>
+    {tags.length > 0 && <nav class="mt-5" aria-label="タグから探す"><TagList tags={tags} /></nav>}
+    <div class="mt-8"><PostList posts={posts} /></div>
+  </section>
+</SiteLayout>

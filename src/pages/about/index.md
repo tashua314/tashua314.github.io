@@ -12,9 +12,10 @@ Webサービスの開発や新規サービスの試作、IT・AIを使った業�
 
 ## 発信・関連リンク
 
+- [YouTube「モテンジ！」](https://www.youtube.com/@mote-engi)\
+  見積もりを送っても返信がないとき、どう動く？ 受託案件の提案や見積もりのコツを、ChatGPTとの対談で紹介します。
 - [TechGuideコーポレートサイト](https://techguide.jp/)
 - [YouTube「ゆーちゃんと考える運営の仕組み」](https://www.youtube.com/@techguide_jp)（法人向け・お仕事のご相談）
-- [YouTube「モテンジ！」](https://www.youtube.com/@mote-engi)
 
 ## 経歴
 

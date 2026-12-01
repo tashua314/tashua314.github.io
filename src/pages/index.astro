@@ -3,6 +3,7 @@ import AuthorProfile from '../components/AuthorProfile.astro';
 import PostList from '../components/PostList.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getPosts } from '../lib/posts';
+import { site } from '../lib/site';
 
 const posts = await getPosts();
 const recent = posts.filter(({ data }) => data.technical).slice(0, 5);
@@ -10,12 +11,12 @@ const recentIds = new Set(recent.map(({ id }) => id));
 const olderPosts = posts.filter(({ id, data }) => data.legacyPath && !recentIds.has(id));
 ---
 
-<SiteLayout title="エンジニアブログ">
+<SiteLayout>
   <div class="mx-auto grid max-w-5xl gap-x-10 gap-y-9 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start">
     <header class="min-w-0 lg:col-start-1">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">エンジニアブログ</h1>
+      <h1 class="text-3xl font-bold tracking-tight text-balance sm:text-5xl">{site.name}</h1>
       <p class="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-        開発で試したこと、つまずいたこと、分かったことを記録しています。
+        {site.description}
       </p>
     </header>
     <div class="lg:col-start-2 lg:row-span-3 lg:row-start-1">

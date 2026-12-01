@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { site } from '../lib/site';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   canonicalPath?: string;
   publishedAt?: Date;
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description = site.description, canonicalPath, publishedAt, noindex } = Astro.props;
-const pageTitle = `${title} | ${site.name}`;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 
 const navigation = [
@@ -66,7 +66,7 @@ const footerLinks = [
     </a>
     <header class="border-b border-rule">
       <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
-        <a href="/" class="inline-flex min-h-11 items-center text-xl font-bold tracking-tight">The Start</a>
+        <a href="/" class="inline-flex min-h-11 items-center text-xl font-bold tracking-tight">{site.name}</a>
         <nav aria-label="メインメニュー">
           <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:gap-x-6">
             {navigation.map(({ href, label }) => (
@@ -88,7 +88,7 @@ const footerLinks = [
     <main id="main" class="grow" tabindex="-1"><slot /></main>
     <footer class="border-t border-rule">
       <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
-        <span class="font-semibold">The Start</span>
+        <span class="font-semibold">{site.name}</span>
         <nav aria-label="関連リンク">
           <ul class="flex flex-wrap gap-x-5 text-muted">
             {footerLinks.map(({ href, label }) => (

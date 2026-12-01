@@ -1,4 +1,4 @@
-# The Start
+# ゆーちゃんの開発ノート
 
 Astro と Tailwind CSS で作ったエンジニアブログです。
 

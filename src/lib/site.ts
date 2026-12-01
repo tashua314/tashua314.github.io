@@ -1,6 +1,6 @@
 export const site = {
-  name: 'The Start',
-  description: '開発で試したこと、つまずいたこと、分かったことを記録するエンジニアブログです。',
+  name: 'ゆーちゃんの開発ノート',
+  description: '何を選び、なぜそう決め、どう作ったか。',
   googleAnalyticsId: 'G-MB7JWEJ8K7',
   corporateUrl: 'https://techguide.jp/',
   youtubeUrl: 'https://www.youtube.com/@techguide_jp',

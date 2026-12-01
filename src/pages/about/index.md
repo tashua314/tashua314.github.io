@@ -12,8 +12,8 @@ Webサービスの開発や新規サービスの試作、IT・AIを使った業�
 
 ## 発信・関連リンク
 
-- [TechGuide公式サイト](https://techguide.jp/)
-- [YouTube「ゆーちゃんと考える運営の仕組み」](https://www.youtube.com/@techguide_jp)
+- [TechGuideコーポレートサイト](https://techguide.jp/)
+- [YouTube「ゆーちゃんと考える運営の仕組み」](https://www.youtube.com/@techguide_jp)（法人向け・お仕事のご相談）
 - [YouTube「モテンジ！」](https://www.youtube.com/@mote-engi)
 
 ## 経歴

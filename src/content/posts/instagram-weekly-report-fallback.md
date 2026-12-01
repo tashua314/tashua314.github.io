@@ -5,7 +5,7 @@ publishedAt: "2026-12-01"
 slug: instagram-weekly-report-fallback
 technical: true
 tags: ["Python", "シェル", "自動化"]
-draft: false
+draft: true
 ---
 
 11月30日、Instagramの投稿を振り返る週次レポートが、定期実行のあとも更新されていませんでした。保存済みの日次データを使って週次集計だけを実行し、対象週のレポートを作成できました。

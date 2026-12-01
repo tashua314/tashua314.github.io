@@ -1,5 +1,6 @@
 ---
 import portrait from '../assets/author-takahashi.webp';
+import { site } from '../lib/site';
 
 interface Props {
   variant?: 'sidebar' | 'inline';
@@ -7,6 +8,7 @@ interface Props {
 
 const { variant = 'inline' } = Astro.props;
 const sidebar = variant === 'sidebar';
+const linkClass = 'inline-flex min-h-9 items-center text-sm font-medium text-accent underline underline-offset-4';
 ---
 
 <aside
@@ -41,8 +43,10 @@ const sidebar = variant === 'sidebar';
     <p itemprop="description" class="mt-1 text-sm leading-relaxed text-muted">
       Webサービスを開発しながら、実装や技術選定で学んだことを書いています。
     </p>
-    <a itemprop="url" href="/about/" class="mt-2 inline-flex min-h-8 items-center text-sm font-medium text-accent underline underline-offset-4">
-      プロフィールを見る
-    </a>
+    <div class="mt-2 flex flex-wrap gap-x-3">
+      <a itemprop="url" href="/about/" class={linkClass}>プロフィールを見る</a>
+      <a href={site.youtubeUrl} class={linkClass}>YouTube</a>
+      <a href={site.corporateUrl} class={linkClass} aria-label="TechGuide公式サイト">TechGuide</a>
+    </div>
   </div>
 </aside>

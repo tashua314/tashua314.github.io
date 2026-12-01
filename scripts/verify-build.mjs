@@ -21,8 +21,11 @@ const legacyPaths = [
   "/daily/2016/05/24/start.html",
 ];
 
+const home = await readFile(new URL('index.html', dist), 'utf8');
+const homeLinks = [...home.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].map(([, href]) => href);
 for (const path of legacyPaths) {
   const canonical = new URL(path, origin);
+  assert.equal(homeLinks.filter((href) => href === canonical.pathname).length, 1, `${path} のトップページリンク`);
   const html = await readFile(new URL(canonical.pathname.slice(1), dist), 'utf8');
   assert.ok(html.includes(`rel="canonical" href="${canonical.href}"`), path);
   assert.ok(html.includes(JSON.stringify(canonical.pathname)), `${path} のコメント識別子`);

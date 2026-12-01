@@ -1,0 +1,48 @@
+---
+import portrait from '../assets/author-takahashi.webp';
+
+interface Props {
+  variant?: 'sidebar' | 'inline';
+}
+
+const { variant = 'inline' } = Astro.props;
+const sidebar = variant === 'sidebar';
+---
+
+<aside
+  aria-label="著者プロフィール"
+  itemprop={sidebar ? undefined : 'author'}
+  itemscope
+  itemtype="https://schema.org/Person"
+  class:list={[
+    'grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3 rounded-lg border border-rule bg-panel p-4',
+    sidebar ? 'lg:grid-cols-1 lg:gap-4 lg:p-5' : 'sm:grid-cols-[4rem_minmax(0,1fr)] sm:items-center',
+  ]}
+>
+  <img
+    src={portrait.src}
+    alt="高橋雄太のプロフィール写真"
+    width={portrait.width}
+    height={portrait.height}
+    decoding="async"
+    itemprop="image"
+    class:list={['size-14 rounded-full object-cover', sidebar ? 'lg:size-20' : 'sm:size-16']}
+  />
+  <div class="min-w-0">
+    <p class="text-xs text-muted">著者</p>
+    <p class="mt-0.5 text-lg font-semibold leading-snug">
+      <span itemprop="name">高橋雄太</span>
+      <span itemprop="alternateName" class="inline-block text-sm font-medium">（ゆーちゃん）</span>
+    </p>
+    <p itemprop="jobTitle" class="mt-1 flex flex-wrap gap-x-2 text-sm leading-relaxed">
+      <span>Webエンジニア</span>
+      <span>TechGuide合同会社代表</span>
+    </p>
+    <p itemprop="description" class="mt-1 text-sm leading-relaxed text-muted">
+      Webサービスを開発しながら、実装や技術選定で学んだことを書いています。
+    </p>
+    <a itemprop="url" href="/about/" class="mt-2 inline-flex min-h-8 items-center text-sm font-medium text-accent underline underline-offset-4">
+      プロフィールを見る
+    </a>
+  </div>
+</aside>

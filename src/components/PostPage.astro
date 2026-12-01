@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { formatPublishedDate, getPostPath, type Post } from '../lib/posts';
+import AuthorProfile from './AuthorProfile.astro';
 import Disqus from './Disqus.astro';
 import Prose from './Prose.astro';
 import TagList from './TagList.astro';
@@ -26,6 +27,7 @@ const sections = headings.filter(({ depth }) => depth <= 3);
         {formatPublishedDate(publishedAt)}
       </time>
       {technical && tags.length > 0 && <div class="mt-4"><TagList tags={tags} /></div>}
+      <div class="mt-6"><AuthorProfile /></div>
     </header>
 
     {sections.length > 2 && (

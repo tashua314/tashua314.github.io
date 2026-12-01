@@ -1,0 +1,18 @@
+---
+const { identifier } = Astro.props as { identifier: string };
+---
+
+<section class="mt-12 border-t border-rule pt-8" aria-label="コメント">
+  <div id="disqus_thread"></div>
+  <script is:inline define:vars={{ identifier }}>
+    window.disqus_config = function () {
+      this.page.identifier = identifier;
+    };
+    const embed = document.createElement('script');
+    embed.src = 'https://the-start.disqus.com/embed.js';
+    embed.async = true;
+    embed.setAttribute('data-timestamp', String(Date.now()));
+    document.body.appendChild(embed);
+  </script>
+  <noscript>コメントを表示するには JavaScript を有効にしてください。</noscript>
+</section>

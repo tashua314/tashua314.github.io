@@ -1,0 +1,26 @@
+---
+import PostList from '../../../../components/PostList.astro';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { getPosts, getTagPath, getTagSlug, getTags } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = (await getPosts()).filter(({ data }) => data.technical);
+  return getTags(posts).map((tag) => {
+    const slug = getTagSlug(tag);
+    return {
+      params: { tag: slug },
+      props: { tag, posts: posts.filter(({ data }) => data.tags.some((label) => getTagSlug(label) === slug)) },
+    };
+  });
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<SiteLayout title={`${tag} の記事`} canonicalPath={getTagPath(tag)}>
+  <section class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+    <a href="/blog/" class="text-sm font-medium text-accent underline underline-offset-4">技術記事一覧</a>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight [overflow-wrap:anywhere]">{tag} の記事</h1>
+    <div class="mt-8"><PostList posts={posts} /></div>
+  </section>
+</SiteLayout>
